@@ -4,7 +4,12 @@ notebooks/01_Function_Calling_Agent.ipynb
 notebooks/01_ReAct_Agent.ipynb
 notebooks/01_Route_and_Solve_Agent.ipynb
 notebooks/01_ToolRAG_Agent.ipynb
-notebooks/03_Agent_Evaluation_TDD.ipynb
+notebooks/02_Agent_Tracing_Observability.ipynb
+notebooks/03_Agent_Evaluation.ipynb
+notebooks/05_packaging_mcp.ipynb
 
-# Uses granite4.2:8b which is too big for github runner
+# Uses granite4.2:8b
 # notebooks/01_Plan_Solve_Agent.ipynb
+
+# Uses the Replicate backend
+# notebooks/06_packaging_a2a.ipynb
