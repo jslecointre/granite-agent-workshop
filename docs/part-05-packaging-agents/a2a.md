@@ -35,7 +35,7 @@ Tools return mock data, so results are repeatable.
 | Step | You do | Takeaway |
 | :--- | :--- | :--- |
 | 1 | Learn the A2A concepts | An **agent card** at `/.well-known/agent-card.json` advertises skills and the endpoint. A request becomes a **task** (`submitted` → `working` → `completed`) whose output is an **artifact**. |
-| 2 | Connect to Granite | The same `get_llm()` as the other labs. |
+| 2 | Connect to Granite | The same `get_llm()` as the other labs, set to always use Replicate. |
 | 3 | Write the A2A building blocks once | An `AgentExecutor` adapts any agent to A2A, a client calls any agent by URL, and `serve_agent` runs each agent with `uvicorn` on the notebook's own event loop. |
 | 4 | Build and serve the four agents | Serving an existing LangGraph agent takes an agent card and one call. Calling another agent is just a tool or a graph node. |
 | 5 | Test the agents, alone then together | One request to the Trip Agent makes four A2A calls. The status updates show each agent's decision. |
@@ -53,6 +53,8 @@ Total: $457
 
 This lab is a [Jupyter notebook](https://jupyter.org/). To run it on your own machine or in Colab, complete [Getting Started](../getting-started/README.md) first. Doing [Packaging Tools with MCP](mcp.md) first helps, but is not required.
 
+This lab always runs Granite on Replicate, even if you use Ollama for the other labs, so you need a Replicate API token: see [Setting up Replicate](../part-01-access-the-model/README.md#setting-up-replicate).
+
 The notebook starts four local servers on ports 10020 to 10023. Run the **Stop the servers** cell, or restart the kernel, before running it again.
 
 ## Lab
@@ -64,7 +66,7 @@ Open the notebook in the way that matches where you are working:
 
 /// tab | Colab
 
-Click **Open in Colab** above. The first code cell installs everything the notebook needs. Colab needs a Replicate API token: see [Setting up Replicate](../part-01-access-the-model/README.md#setting-up-replicate).
+Click **Open in Colab** above. The first code cell installs everything the notebook needs. Colab needs a Replicate API token: see [Setting up Replicate](../part-01-access-the-model/README.md#setting-up-replicate), then [add it to Colab Secrets](../part-01-access-the-model/README.md#in-colab-use-colab-secrets).
 
 The agents run inside the Colab runtime, so A2A Inspector (step 5.4) can't reach them: skip that step.
 
@@ -72,11 +74,13 @@ The agents run inside the Colab runtime, so A2A Inspector (step 5.4) can't reach
 
 /// tab | Your own machine
 
-From the `granite-agent-workshop` folder you cloned in [Getting Started](../getting-started/README.md), with its virtual environment active, run:
+From the `granite-agent-workshop` folder you cloned in [Getting Started](../getting-started/README.md), run:
 
 ```shell
-jupyter notebook {{ notebook }}
+uv run jupyter lab {{ notebook }}
 ```
+
+If you set up with `venv` instead of `uv`, activate the virtual environment and run the command without `uv run`.
 
 ///
 

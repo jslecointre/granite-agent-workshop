@@ -32,17 +32,19 @@ Open the notebook in the way that matches where you are working:
 
 /// tab | Colab
 
-Click **Open in Colab** above. The first code cell installs everything the notebook needs. Colab needs a Replicate API token: see [Setting up Replicate](#setting-up-replicate).
+Click **Open in Colab** above. The first code cell installs everything the notebook needs. Colab needs a Replicate API token: see [Setting up Replicate](#setting-up-replicate), then [add it to Colab Secrets](#in-colab-use-colab-secrets).
 
 ///
 
 /// tab | Your own machine
 
-From the `granite-agent-workshop` folder you cloned in [Getting Started](../getting-started/README.md), with its virtual environment active, run:
+From the `granite-agent-workshop` folder you cloned in [Getting Started](../getting-started/README.md), run:
 
 ```shell
-jupyter notebook {{ notebook }}
+uv run jupyter lab {{ notebook }}
 ```
+
+If you set up with `venv` instead of `uv`, activate the virtual environment and run the command without `uv run`.
 
 ///
 
@@ -62,7 +64,7 @@ In this section you create a Replicate API token and make it available to the no
 
 ### Create your `.env` file
 
-The notebooks read API keys from a `.env` file at the root of the repository.
+On your own machine, the notebooks read API keys from a `.env` file at the root of the repository.
 
 Create it from the template, in the `granite-agent-workshop` folder you cloned in [Getting Started](../getting-started/README.md):
 
@@ -75,13 +77,31 @@ Keep this terminal open: you will edit `.env` again when you [set up Langfuse](.
 
 ### Add the token to `.env`
 
-Add the token to your `.env` file:
+In your `.env` file, uncomment the `REPLICATE_API_TOKEN` line and set it to your token:
 
 ```dotenv
 REPLICATE_API_TOKEN=<your_replicate_api_token>
 ```
 
 Save the file. If a notebook is already running, restart its kernel so it picks up the new value.
+
+/// note | Using Ollama?
+Leave `REPLICATE_API_TOKEN` commented out. When it is set, the notebooks use Replicate even if Ollama is running.
+///
+
+### In Colab: use Colab Secrets
+
+Colab can't read the `.env` file on your computer. Store your keys in Colab Secrets instead:
+
+1. In the Colab left sidebar, click the key icon to open **Secrets**.
+
+1. Click **Add new secret**. Enter `REPLICATE_API_TOKEN` as the name and your token as the value.
+
+1. Turn on **Notebook access** for the secret. Do this again in each notebook you open.
+
+    ![Colab Secrets panel with notebook access turned on](../images/colab-secrets.png)
+
+Secret names must match the names used in `.env`. If the Replicate token is missing, the notebook asks you for it.
 
 ### Alternative: local models with Ollama
 

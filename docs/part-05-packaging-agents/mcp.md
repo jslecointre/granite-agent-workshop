@@ -36,7 +36,7 @@ Open the notebook in the way that matches where you are working:
 
 /// tab | Colab
 
-Click **Open in Colab** above. The first code cell installs everything the notebook needs. Colab needs a Replicate API token: see [Setting up Replicate](../part-01-access-the-model/README.md#setting-up-replicate).
+Click **Open in Colab** above. The first code cell installs everything the notebook needs. Colab needs a Replicate API token: see [Setting up Replicate](../part-01-access-the-model/README.md#setting-up-replicate), then [add it to Colab Secrets](../part-01-access-the-model/README.md#in-colab-use-colab-secrets).
 
 MCP Inspector (step 2.1) needs a local browser and terminal, so skip it in Colab.
 
@@ -44,11 +44,13 @@ MCP Inspector (step 2.1) needs a local browser and terminal, so skip it in Colab
 
 /// tab | Your own machine
 
-From the `granite-agent-workshop` folder you cloned in [Getting Started](../getting-started/README.md), with its virtual environment active, run:
+From the `granite-agent-workshop` folder you cloned in [Getting Started](../getting-started/README.md), run:
 
 ```shell
-jupyter notebook {{ notebook }}
+uv run jupyter lab {{ notebook }}
 ```
+
+If you set up with `venv` instead of `uv`, activate the virtual environment and run the command without `uv run`.
 
 ///
 
@@ -80,10 +82,10 @@ On **Servers**, select **Add Servers** and paste these values:
 
 1. **Command** and **Arguments**:
 
-    With the virtual environment active, print the two values (first line → **Command**, second → **Arguments**):
+    From the `granite-agent-workshop` folder, print the two values (first line → **Command**, second → **Arguments**). With `venv`, activate the virtual environment and leave out `uv run`:
 
     ```shell
-    python -c "import sys; print(sys.executable)"
+    uv run python -c "import sys; print(sys.executable)"
     realpath notebooks/travel_mcp_server.py
     ```
 
@@ -135,10 +137,10 @@ Run the notebook up to step 5 so that `travel_agent_mcp_server.py` exists. Then,
 
 1. **Command** and **Arguments**:
 
-    With the virtual environment active, print the two values (first line → **Command**, second → **Arguments**):
+    From the `granite-agent-workshop` folder, print the two values (first line → **Command**, second → **Arguments**). With `venv`, activate the virtual environment and leave out `uv run`:
 
     ```shell
-    python -c "import sys; print(sys.executable)"
+    uv run python -c "import sys; print(sys.executable)"
     realpath notebooks/travel_agent_mcp_server.py
     ```
 

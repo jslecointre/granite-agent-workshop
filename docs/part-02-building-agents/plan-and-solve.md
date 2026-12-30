@@ -52,16 +52,18 @@ Open the notebook in the way that matches where you are working:
 
 /// tab | Colab
 
-Click **Open in Colab** above. The first code cell installs everything the notebook needs. Colab needs a Replicate API token: see [Setting up Replicate](../part-01-access-the-model/README.md#setting-up-replicate).
+Click **Open in Colab** above. The first code cell installs everything the notebook needs. Colab needs a Replicate API token: see [Setting up Replicate](../part-01-access-the-model/README.md#setting-up-replicate), then [add it to Colab Secrets](../part-01-access-the-model/README.md#in-colab-use-colab-secrets).
 
 ///
 
 /// tab | Your own machine
 
-From the `granite-agent-workshop` folder you cloned in [Getting Started](../getting-started/README.md), with its virtual environment active, run:
+From the `granite-agent-workshop` folder you cloned in [Getting Started](../getting-started/README.md), run:
 
 ```shell
-jupyter notebook {{ notebook }}
+uv run jupyter lab {{ notebook }}
 ```
+
+If you set up with `venv` instead of `uv`, activate the virtual environment and run the command without `uv run`.
 
 ///

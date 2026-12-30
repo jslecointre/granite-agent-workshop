@@ -5,7 +5,7 @@ site_author: IBM Research
 
 # Repository
 repo_name: granite-agent-workshop
-repo_url: https://github.com/jslecointre/granite-agent-workshop
+repo_url: https://github.com/ibm-granite-community/granite-agent-workshop
 edit_uri: edit/main/docs
 
 # Navigation
@@ -94,7 +94,7 @@ extra:
       link: https://www.youtube.com/user/developerworks
     - icon: fontawesome/brands/dev
       link: https://dev.to/ibmdeveloper
-  colab_url: https://colab.research.google.com/github/jslecointre/granite-agent-workshop
+  colab_url: https://colab.research.google.com/github/ibm-granite-community/granite-agent-workshop
   repo_branch: main
 
 # Extensions
